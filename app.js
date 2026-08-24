@@ -95,7 +95,7 @@ function setupPad(canvas, roomId, currentUser){
     ctx.scale(ratio, ratio);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = currentUser === "Anujit" ? "#c9a86b" : "#a7b6c2";
+    ctx.strokeStyle = currentUser === "Anujit" ? "#c9711c" : "#1c6b6f";
     ctx.lineWidth = 2.5;
     if (prev && prev.length > 100){
       const img = new Image();
@@ -120,7 +120,7 @@ function setupPad(canvas, roomId, currentUser){
   function move(e){
     if (!drawing) return;
     const p = pos(e);
-    ctx.strokeStyle = currentUser === "Anujit" ? "#c9a86b" : "#a7b6c2";
+    ctx.strokeStyle = currentUser === "Anujit" ? "#c9711c" : "#1c6b6f";
     ctx.beginPath();
     ctx.moveTo(last.x, last.y);
     ctx.lineTo(p.x, p.y);
