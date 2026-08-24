@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Core Structure — Damaroo Room</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Damaroo <span class="dot">Room</span></div>
+  <nav class="nav">
+    <a href="home.html">Home</a>
+    <a href="core-structure.html" class="active">Core Structure</a>
+    <a href="room.html?room=rawdump&title=Raw%20Dump&big=1">Raw Dump</a>
+  </nav>
+  <div class="who" id="who-widget"></div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Core structure</div>
+    <h1>Pick a space</h1>
+  </div>
+
+  <div class="tiles">
+    <a class="tile" href="room.html?room=theme&title=Theme&draw=1">
+      Theme
+      <span class="sub">Chat + sketch pad</span>
+    </a>
+    <a class="tile" href="room.html?room=structure&title=Structure&draw=1">
+      Structure
+      <span class="sub">Chat + sketch pad</span>
+    </a>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+  requireUser();
+  renderWhoWidget();
+</script>
+
+</body>
+</html>

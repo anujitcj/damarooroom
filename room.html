@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Room — Damaroo Room</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Damaroo <span class="dot">Room</span></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="who" id="who-widget"></div>
+</header>
+
+<main>
+  <h1 class="room-title" id="room-title">Room</h1>
+  <div class="room-sub" id="room-sub"></div>
+
+  <div class="chatbox" id="chatbox">
+    <div class="chat-messages" id="messages"></div>
+    <div class="chat-input-row">
+      <textarea id="msg-input" placeholder="Type a message..."></textarea>
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <div class="scribble-wrap" id="scribble-wrap" style="display:none;">
+    <div class="scribble-head">
+      <h3>Sketch pad</h3>
+      <span class="hint">Draw with your finger or mouse — synced live</span>
+    </div>
+    <div class="scribble-tools">
+      <button id="clear-pad">Clear pad</button>
+    </div>
+    <canvas class="pad" id="pad"></canvas>
+    <div class="sync-status"><span class="status-dot on"></span>synced to your shared board</div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+  const user = requireUser();
+  renderWhoWidget();
+
+  const params = new URLSearchParams(window.location.search);
+  const roomId = params.get("room") || "general";
+  const title = params.get("title") || roomId;
+  const showDraw = params.get("draw") === "1";
+  const big = params.get("big") === "1";
+
+  document.title = title + " — Damaroo Room";
+  document.getElementById("room-title").innerText = title;
+  document.getElementById("room-sub").innerText = "Everything here is shared between Anujit and Sathvik.";
+
+  document.getElementById("nav").innerHTML = `
+    <a href="home.html" ${roomId.startsWith("ep") ? 'class="active"' : ""}>Home</a>
+    <a href="core-structure.html" ${(roomId === "theme" || roomId === "structure") ? 'class="active"' : ""}>Core Structure</a>
+    <a href="room.html?room=rawdump&title=Raw%20Dump&big=1" ${roomId === "rawdump" ? 'class="active"' : ""}>Raw Dump</a>
+  `;
+
+  if (big) document.getElementById("chatbox").classList.add("big");
+
+  // chat
+  const messagesEl = document.getElementById("messages");
+  listenMessages(roomId, messagesEl);
+
+  const input = document.getElementById("msg-input");
+  function doSend(){
+    sendMessage(roomId, user, input.value);
+    input.value = "";
+  }
+  document.getElementById("send-btn").addEventListener("click", doSend);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      doSend();
+    }
+  });
+
+  // scribble pad
+  if (showDraw){
+    document.getElementById("scribble-wrap").style.display = "block";
+    const canvas = document.getElementById("pad");
+    const { clearPad } = setupPad(canvas, roomId, user);
+    document.getElementById("clear-pad").addEventListener("click", clearPad);
+  }
+</script>
+
+</body>
+</html>

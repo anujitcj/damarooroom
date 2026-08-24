@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Damaroo Room</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="landing">
+  <div>
+    <div class="eyebrow">Damaroo Room</div>
+    <h1>Who's this?</h1>
+  </div>
+
+  <div class="who-picker">
+    <button class="who-btn anujit" onclick="pick('Anujit')">Anujit</button>
+    <button class="who-btn sathvik" onclick="pick('Sathvik')">Sathvik</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function pick(name){
+    setCurrentUser(name);
+    window.location.href = "home.html";
+  }
+</script>
+
+</body>
+</html>

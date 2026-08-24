@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home — Damaroo Room</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Damaroo <span class="dot">Room</span></div>
+  <nav class="nav">
+    <a href="home.html" class="active">Home</a>
+    <a href="core-structure.html">Core Structure</a>
+    <a href="room.html?room=rawdump&title=Raw%20Dump&big=1">Raw Dump</a>
+  </nav>
+  <div class="who" id="who-widget"></div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Episode timeline</div>
+    <h1>Home</h1>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+  requireUser();
+  renderWhoWidget();
+
+  const timeline = document.getElementById("timeline");
+  for (let i = 1; i <= 20; i++){
+    const row = document.createElement("div");
+    row.className = "ep-row " + (i % 2 === 1 ? "left" : "right");
+    row.innerHTML = `
+      <span class="ep-node"></span>
+      <a class="ep-btn" href="room.html?room=ep${i}&title=Episode%20${i}">
+        <span class="num">EP ${String(i).padStart(2,"0")}</span>
+      </a>
+    `;
+    timeline.appendChild(row);
+  }
+</script>
+
+</body>
+</html>
